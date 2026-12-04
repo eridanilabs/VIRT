@@ -7,7 +7,7 @@
   "planView": "Plan",
   "label": "factory",
   "findingLabel": "from-review",
-  "logBranch": "factory-log",
+  "logBranch": "guppi-log",
   "settings": {
     "max_rework_rounds": 3,
     "test_command": "scripts/test.sh",
@@ -21,7 +21,7 @@
       "key": "backlog",
       "role": "queue",
       "color": "GRAY",
-      "description": "parked: run /factory <issue#> to build it"
+      "description": "parked: run /guppi <issue#> to build it"
     },
     {
       "name": "Spec",
@@ -35,7 +35,7 @@
       "key": "ready",
       "role": "queue",
       "color": "ORANGE",
-      "description": "spec written and sized: run /factory <issue#> to build it"
+      "description": "spec written and sized: run /guppi <issue#> to build it"
     },
     {
       "name": "Build",
@@ -63,7 +63,7 @@
       "key": "needs-human",
       "role": "waiting",
       "color": "RED",
-      "description": "escalated: run /factory approve, revise or reject <issue or PR>"
+      "description": "escalated: run /guppi approve, revise or reject <issue or PR>"
     },
     {
       "name": "Done",
@@ -82,7 +82,7 @@
     {
       "name": "from-review",
       "color": "fbca04",
-      "description": "Filed from a /factory review finding"
+      "description": "Filed from a /guppi review finding"
     },
     {
       "name": "needs-info",
@@ -97,22 +97,22 @@
     {
       "name": "rejected",
       "color": "b60205",
-      "description": "Closed unmerged by /factory reject"
+      "description": "Closed unmerged by /guppi reject"
     },
     {
-      "name": "factory:stop",
+      "name": "guppi:stop",
       "color": "e99695",
-      "description": "Halt this run before its next stage move; set by /factory stop"
+      "description": "Halt this run before its next stage move; set by /guppi stop"
     },
     {
       "name": "next",
       "color": "0e8a16",
-      "description": "Groomed to build next; set by /factory groom"
+      "description": "Groomed to build next; set by /guppi groom"
     },
     {
       "name": "needs-split",
       "color": "e4e669",
-      "description": "Estimated over settings.size_limit; split it at /factory groom"
+      "description": "Estimated over settings.size_limit; split it at /guppi groom"
     },
     {
       "name": "split",
@@ -122,7 +122,7 @@
     {
       "name": "human-task",
       "color": "7057ff",
-      "description": "A job for a person; /factory never builds it"
+      "description": "A job for a person; /guppi never builds it"
     },
     {
       "name": "blocker",
@@ -230,5 +230,10 @@
   ],
   "project": {
     "number": 8
+  },
+  "migrated": {
+    "from": ".eridanilabs/autofactory/board.json",
+    "logBranch": "factory-log",
+    "tip": "09d26015603eab55e46cc68b8918f8b91a0b3bc9"
   }
 }
