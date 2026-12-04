@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Conventions for anyone, person or agent, changing VIRT. The `/factory` agents read this file.
+Conventions for anyone, person or agent, changing VIRT. The `/guppi` agents read this file.
 
 VIRT is a native iOS app that is an [Agent Host Protocol](https://github.com/microsoft/agent-host-protocol) (AHP) client: it connects to an AHP host, such as the one [guppi](https://github.com/eridanilabs/guppi) runs, and lets you watch and work with that host's agent sessions.
 
@@ -13,7 +13,7 @@ VIRT is a native iOS app that is an [Agent Host Protocol](https://github.com/mic
 | `Packages/VIRTKit/` | A local Swift package with VIRT's non-UI logic: saved hosts, the token store, connections and session state, built on the official AHP Swift client. It doesn't import SwiftUI or UIKit. |
 | `VIRT.xcodeproj/` | The Xcode project and its shared `VIRT` scheme. |
 | `scripts/test.sh` | The test command: the board's `test_command`, and what CI runs. |
-| `.agents/`, `.github/agents/`, `apm.lock.yaml` | The `/factory` skills and agents, installed by `apm install`. Don't hand-edit them. |
+| `.agents/`, `.github/agents/`, `apm.lock.yaml` | The `/guppi` skills and agents, installed by `apm install`. Don't hand-edit them. |
 
 ## Language
 
@@ -41,7 +41,7 @@ It runs `swift test` on `VIRTKit` on the Mac, then `xcodebuild test` on the `VIR
 - Tests need no network and no AHP host. Test against the client's `InMemoryTransport`, playing the host's side of the conversation in the test.
 - Every behaviour change in `VIRTKit` comes with a test. Test view logic through view models; there are no UI tests yet.
 
-Building needs macOS with Xcode 27 (the iOS 27 SDK). Linux machines, gallifrey included, can't build or test VIRT, so its `/factory` runs and its `guppi serve` run on a Mac.
+Building needs macOS with Xcode 27 (the iOS 27 SDK). Linux machines, gallifrey included, can't build or test VIRT, so its `/guppi` runs and its `guppi serve` run on a Mac.
 
 ## The protocol
 
@@ -58,3 +58,7 @@ Building needs macOS with Xcode 27 (the iOS 27 SDK). Linux machines, gallifrey i
 ## Docs
 
 Write plain, short sentences in present tense. When a change alters how VIRT is built, run or connected, update [README.md](README.md) in the same PR.
+
+## Working with guppi
+
+This repo runs its issues through [guppi](https://github.com/eridanilabs/guppi)'s workflow: cards move on the project board, and agents spec, build, review and merge them. You don't need guppi to contribute: open an issue or a PR as usual. To run the workflow yourself, [install guppi](https://github.com/eridanilabs/guppi#install), run `guppi install`, and type `/guppi <issue>` in a Copilot chat in this checkout.

@@ -139,3 +139,7 @@ tailscale serve --https=8443 off
 - [ ] The host is up: `guppi host status`.
 - [ ] `tailscale serve status` lists the serve on the port in VIRT's URL.
 - [ ] VIRT doesn't say "The host refused the token." If it does, the token in VIRT doesn't match the host's: copy `~/.eridanilabs/state/guppi/host/token` again, as above, then tap the host, tap **Edit**, paste the token, tap **Save** and tap **Try again**.
+
+## Working with guppi
+
+This repo runs its issues through [guppi](https://github.com/eridanilabs/guppi)'s workflow: cards move on the project board, and agents spec, build, review and merge them. You don't need guppi to contribute: open an issue or a PR as usual. To run the workflow yourself, [install guppi](https://github.com/eridanilabs/guppi#install), run `guppi install`, and type `/guppi <issue>` in a Copilot chat in this checkout.
